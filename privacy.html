@@ -56,7 +56,9 @@ cannot see it. You can turn backup off in Android settings.</p>
   <li>When you open <em>Browse Free Books</em>, the app downloads the catalogue (lists of book titles)
     from <code>zlum.github.io</code>, hosted by <a href="https://pages.github.com/">GitHub Pages</a>.</li>
   <li>When you tap a book and confirm the download, the app downloads that book from
-    <code>www.gutenberg.org</code> (<a href="https://www.gutenberg.org/">Project Gutenberg</a>).</li>
+    <code>www.gutenberg.org</code> (<a href="https://www.gutenberg.org/">Project Gutenberg</a>). If the main server is unavailable,
+    the app requests the same book once from the Project Gutenberg mirror at <code>gutenberg.pglaf.org</code>.
+    The request to the mirror includes the catalogue number of the book you chose.</li>
 </ul>
 <p>These requests are ordinary HTTPS downloads. They contain no account, device ID or reading data,
 only the request itself and an app identifier (<code>Page67/&lt;version&gt; (Android; +https://zlum.github.io/page67-catalog/)</code>). Like any
