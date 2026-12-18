@@ -14,10 +14,13 @@ when its user taps it.
 
 ## Updating (about once a month)
 
-The generator lives in the app repository (`tools/catalog/build_catalog.py`, standard-library Python):
+Run `update.ps1` from PowerShell. It downloads Project Gutenberg's offline catalogue (only when it is
+newer than the local copy), runs the generator from the app repository (`../page67/tools/catalog/build_catalog.py`,
+standard-library Python), refuses a build that is more than 10% smaller than the current one, replaces `v1/`
+and commits:
 
-    curl -L -o rdf-files.tar.bz2 https://www.gutenberg.org/cache/epub/feeds/rdf-files.tar.bz2
-    python ../page67/tools/catalog/build_catalog.py rdf-files.tar.bz2 .
-    git add -A v1 && git commit -m "Update the catalogue" && git push
+    .\update.ps1            # build, check, commit locally
+    .\update.ps1 -Push      # the same, then push (GitHub Pages publishes it a minute later)
+    .\update.ps1 -NoCommit  # build and check only
 
 The format number in the path (`v1`) changes only when old app versions could no longer read the files.
