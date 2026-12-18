@@ -1,54 +1,54 @@
 {
  "format": 1,
- "generated": "2026-10-27",
+ "generated": "2026-12-18",
  "languages": [
   {
    "code": "en",
-   "count": 61488,
+   "count": 61532,
    "file": "books-en.json",
-   "bytes": 6813953
+   "bytes": 6818782
   },
   {
    "code": "fr",
-   "count": 4178,
+   "count": 4179,
    "file": "books-fr.json",
-   "bytes": 447552
+   "bytes": 447695
   },
   {
    "code": "fi",
-   "count": 3680,
+   "count": 3685,
    "file": "books-fi.json",
-   "bytes": 348453
+   "bytes": 348941
   },
   {
    "code": "de",
-   "count": 2391,
+   "count": 2394,
    "file": "books-de.json",
-   "bytes": 258783
+   "bytes": 259360
   },
   {
    "code": "nl",
-   "count": 1113,
+   "count": 1115,
    "file": "books-nl.json",
-   "bytes": 121324
+   "bytes": 121625
   },
   {
    "code": "it",
-   "count": 1109,
+   "count": 1111,
    "file": "books-it.json",
-   "bytes": 113109
+   "bytes": 113340
   },
   {
    "code": "es",
    "count": 901,
    "file": "books-es.json",
-   "bytes": 95624
+   "bytes": 95602
   },
   {
    "code": "pt",
    "count": 655,
    "file": "books-pt.json",
-   "bytes": 74485
+   "bytes": 74502
   },
   {
    "code": "hu",
@@ -60,13 +60,13 @@
    "code": "zh",
    "count": 440,
    "file": "books-zh.json",
-   "bytes": 31445
+   "bytes": 31511
   },
   {
    "code": "sv",
    "count": 257,
    "file": "books-sv.json",
-   "bytes": 25658
+   "bytes": 25661
   },
   {
    "code": "el",
@@ -78,7 +78,7 @@
    "code": "la",
    "count": 144,
    "file": "books-la.json",
-   "bytes": 16919
+   "bytes": 16921
   },
   {
    "code": "eo",
@@ -102,13 +102,13 @@
    "code": "tl",
    "count": 60,
    "file": "books-tl.json",
-   "bytes": 6386
+   "bytes": 6384
   },
   {
    "code": "pl",
    "count": 30,
    "file": "books-pl.json",
-   "bytes": 2916
+   "bytes": 2917
   },
   {
    "code": "no",
@@ -132,7 +132,7 @@
    "code": "af",
    "count": 17,
    "file": "books-af.json",
-   "bytes": 1909
+   "bytes": 1910
   },
   {
    "code": "cy",
@@ -192,7 +192,7 @@
    "code": "ang",
    "count": 4,
    "file": "books-ang.json",
-   "bytes": 438
+   "bytes": 439
   },
   {
    "code": "gla",
@@ -210,7 +210,7 @@
    "code": "ro",
    "count": 4,
    "file": "books-ro.json",
-   "bytes": 336
+   "bytes": 337
   },
   {
    "code": "sr",
@@ -252,7 +252,7 @@
    "code": "nah",
    "count": 3,
    "file": "books-nah.json",
-   "bytes": 684
+   "bytes": 685
   },
   {
    "code": "nai",
