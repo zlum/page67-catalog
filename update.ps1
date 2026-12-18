@@ -5,14 +5,16 @@
 #   .\update.ps1 -NoCommit  build and check only; leaves the changes in the working tree
 #
 # The generator is the app repository's tools/catalog/build_catalog.py (standard-library Python 3).
-# The new files are built in a temporary folder and checked before they replace v1/, so a failed or
-# suspicious build never leaves the repository half-updated.
+# The new files are built in a temporary folder and checked by check_catalog.py (readable by the app,
+# not much smaller in total or in any language of 100+ books) before they replace v1/, so a failed or
+# suspicious build never touches the repository. Should copying them into v1/ itself fail,
+# 'git checkout -- v1' restores the last commit.
 
 param(
     [switch]$Push,
     [switch]$NoCommit,
     [string]$Generator = (Join-Path $PSScriptRoot "..\page67\tools\catalog\build_catalog.py"),
-    # Refuse a build whose total book count drops below this share of the current one.
+    # Refuse a build whose total, or any language of 100+ books, drops below this share of the current count.
     [double]$MinShare = 0.9
 )
 
@@ -24,6 +26,8 @@ $archive = Join-Path $PSScriptRoot "rdf-files.tar.bz2"   # git-ignored; kept for
 
 if (-not (Test-Path $Generator)) { throw "Generator not found: $Generator (pass -Generator <path>)" }
 if (git status --porcelain v1) { throw "v1/ has uncommitted changes; commit or discard them first." }
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) { throw "Files are staged for commit; commit or unstage them first so they don't go into the catalogue commit." }
 
 Write-Host "Downloading $url (skipped if not newer than the local copy)..."
 $curlArgs = @("-fsSL", "--retry", "3", "-o", "$archive.part", $url)
@@ -45,20 +49,17 @@ Write-Host "Building..."
 & python $Generator $archive $build
 if ($LASTEXITCODE -ne 0) { throw "build_catalog.py failed (exit $LASTEXITCODE)." }
 
-$old = Get-Content -Raw v1\index.json | ConvertFrom-Json
-$new = Get-Content -Raw (Join-Path $build "v1\index.json") | ConvertFrom-Json
-$oldTotal = ($old.languages | Measure-Object count -Sum).Sum
-$newTotal = ($new.languages | Measure-Object count -Sum).Sum
-$oldEn = ($old.languages | Where-Object code -eq "en").count
-$newEn = ($new.languages | Where-Object code -eq "en").count
-Write-Host ("Books: {0} -> {1} (English {2} -> {3}), languages {4} -> {5}" -f `
-    $oldTotal, $newTotal, $oldEn, $newEn, @($old.languages).Count, @($new.languages).Count)
-if ($newTotal -lt $oldTotal * $MinShare -or $newEn -lt $oldEn * $MinShare) {
-    throw "The new catalogue is much smaller than the current one; nothing replaced. Build is in $build"
+$newV1 = Join-Path $build "v1"
+& python (Join-Path $PSScriptRoot "check_catalog.py") $newV1 v1 $MinShare.ToString([Globalization.CultureInfo]::InvariantCulture)
+if ($LASTEXITCODE -ne 0) {
+    throw "The new catalogue failed the checks above; nothing replaced. Build is in $build"
 }
+$new = Get-Content -Raw (Join-Path $newV1 "index.json") | ConvertFrom-Json
 
-Get-ChildItem v1 -Filter "books-*.json" | Remove-Item
-Copy-Item (Join-Path $build "v1\*") v1
+# Copy over the old files first, then delete only the languages the build no longer has.
+Copy-Item (Join-Path $newV1 "*") v1 -Force
+$built = @(Get-ChildItem $newV1 -Filter "books-*.json" | ForEach-Object Name)
+Get-ChildItem v1 -Filter "books-*.json" | Where-Object { $built -notcontains $_.Name } | Remove-Item
 Remove-Item -Recurse -Force $build
 
 git add -A v1
@@ -78,7 +79,8 @@ if ($NoCommit) {
     exit 0
 }
 
-git commit -q -m "Update the catalogue ($($new.generated))"
+# Only v1/: even a file staged meanwhile stays out of the catalogue commit.
+git commit -q -m "Update the catalogue ($($new.generated))" -- v1
 if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
 git show --stat --oneline HEAD | Select-Object -First 1 -Last 1
 

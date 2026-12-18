@@ -16,8 +16,10 @@ when its user taps it.
 
 Run `update.ps1` from PowerShell. It downloads Project Gutenberg's offline catalogue (only when it is
 newer than the local copy), runs the generator from the app repository (`../page67/tools/catalog/build_catalog.py`,
-standard-library Python), refuses a build that is more than 10% smaller than the current one, replaces `v1/`
-and commits:
+standard-library Python), checks the build with `check_catalog.py`, replaces `v1/` and commits only `v1/`.
+The check refuses a build the app could not read (missing or unlisted files, sizes or counts that differ
+from `index.json`, invalid JSON, unsafe file names) or one that is more than 10% smaller in total or in any
+language of 100+ books. It refuses to start while files are staged for commit.
 
     .\update.ps1            # build, check, commit locally
     .\update.ps1 -Push      # the same, then push (GitHub Pages publishes it a minute later)
